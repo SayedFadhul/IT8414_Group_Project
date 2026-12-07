@@ -31,3 +31,9 @@ Each member adds their own entries, in date order. Work done together on one com
 |---|---|---|---|
 | 2026-11-10 | Sayed Fadhul Hashem | Rewrote and simplified notebook sections 1.0 to 4.0 in the style of the course labs: one setup cell with the imports and seed (Lab 5), a one-line download, the image table and bar labels built as in Lab 1, a comparison loop for near-duplicates as in Lab 2A, and shorter split checks; removed code that was not needed and added comments through every cell. Re-ran the notebook: every earlier result is unchanged (test-set fingerprint e9c3df307b09) | Notebook 1.0–4.0, docs/SOURCES.md |
 | 2026-11-10 | Sayed Fadhul Hashem | Gave sections 1.0 to 4.0 owners for the next tasks: Ali Haji 1.0 and 2.0, Mohamed Alradhi 3.0, Sayed Fadhul Hashem 4.0; took the old role split out of the notebook, the README and the report notes | Commit 7c24f21, README.md |
+
+## Week 11 (29 Nov – 3 Dec 2026)
+
+| Date | Member | Work done | Evidence |
+|---|---|---|---|
+| 2026-11-30 | Ali Haji | Added TensorFlow and Keras to the 1.0 setup cell, with the image size (224 × 224) and the batch size (32) that every model uses | Notebook 1.0, docs/SOURCES.md |
