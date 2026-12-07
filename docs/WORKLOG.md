@@ -56,3 +56,4 @@ Each member adds their own entries, in date order. Work done together on one com
 |---|---|---|---|
 | 2026-12-07 | Ali Haji | Made the 1.0 setup cell also print the Python and library versions and whether a GPU is used, so another computer can check it has the same set-up | Notebook 1.0, docs/SOURCES.md |
 | 2026-12-07 | Ali Haji | Added a corrupt-image check to 2.0 that opens every photo and reads all its pixels: no photo is unreadable, and all 4,752 are 524 × 524 colour (RGB) photos | Notebook 2.0, docs/SOURCES.md |
+| 2026-12-07 | Mohamed Alradhi | Added the regularised CNN's layer table to 5.4: 1,421,129 parameters, the same as the baseline, because augmentation and dropout add none | Notebook 5.4 |
