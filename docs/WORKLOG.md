@@ -41,3 +41,4 @@ Each member adds their own entries, in date order. Work done together on one com
 | 2026-11-30 | Ali Haji | Wrote the baseline CNN (5.1): four Conv2D and MaxPooling blocks, then Flatten and two Dense layers; 1,421,129 parameters | Notebook 5.1, docs/SOURCES.md |
 | 2026-11-30 | Sayed Fadhul Hashem | Wrote the training function (5.2): it trains any model with Adam (learning rate 0.001, batches of 32) and scores it on the validation set with accuracy and macro-F1 | Notebook 5.2, docs/SOURCES.md |
 | 2026-11-30 | Mohamed Alradhi | Wrote the learning-curve plot (5.3): loss and accuracy per epoch for training and validation, with the lowest-validation-loss epoch marked | Notebook 5.3, docs/SOURCES.md |
+| 2026-11-30 | Mohamed Alradhi | Wrote the regularised CNN (5.4): the baseline with augmentation, Dropout(0.5) and early stopping | Notebook 5.4, docs/SOURCES.md |
