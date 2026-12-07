@@ -49,3 +49,9 @@ Each member adds their own entries, in date order. Work done together on one com
 | 2026-11-30 | Sayed Fadhul Hashem | Added the learning curves of both steps and a table comparing every model on the validation set (6.3), and a cell that saves the trained models | Notebook 6.3 |
 | 2026-12-01 | Mohamed Alradhi | Raised early-stopping patience from 3 to 5, because the regularised CNN had stopped while its training loss was still falling; wrote the notes under the 5.3 and 5.4 curves: the baseline overfits after epoch 6, and the regularised CNN no longer overfits but underfits | Notebook 5.3–5.4 |
 | 2026-12-01 | Sayed Fadhul Hashem | Ran the full training on the PC's CPU (about 30 minutes). Found that MobileNetV2's BatchNormalization layers were still training during fine-tuning, because in Keras 3 `fit` overrides the `training=False` argument; froze them explicitly and ran everything again. Validation accuracy / macro-F1: baseline CNN 0.497 / 0.487; regularised CNN 0.489 / 0.445; MobileNetV2 frozen 0.782 / 0.785; fine-tuned 0.819 / 0.822. Wrote the note under the 6.3 table | Notebook 5.3–6.3 outputs |
+
+## Week 12 (6–10 Dec 2026)
+
+| Date | Member | Work done | Evidence |
+|---|---|---|---|
+| 2026-12-07 | Ali Haji | Made the 1.0 setup cell also print the Python and library versions and whether a GPU is used, so another computer can check it has the same set-up | Notebook 1.0, docs/SOURCES.md |
