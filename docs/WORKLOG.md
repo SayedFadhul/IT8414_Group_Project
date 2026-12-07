@@ -43,3 +43,4 @@ Each member adds their own entries, in date order. Work done together on one com
 | 2026-11-30 | Mohamed Alradhi | Wrote the learning-curve plot (5.3): loss and accuracy per epoch for training and validation, with the lowest-validation-loss epoch marked | Notebook 5.3, docs/SOURCES.md |
 | 2026-11-30 | Mohamed Alradhi | Wrote the regularised CNN (5.4): the baseline with augmentation, Dropout(0.5) and early stopping | Notebook 5.4, docs/SOURCES.md |
 | 2026-11-30 | Sayed Fadhul Hashem | Set up the training runs of both CNNs from the same seed: the baseline for 15 epochs and the regularised CNN for up to 25 epochs with early stopping | Notebook 5.2 and 5.4 |
+| 2026-11-30 | Ali Haji | Started the MobileNetV2 model (6.0–6.1): the ImageNet base without its head, frozen, with the photos augmented and scaled to −1..1 first | Notebook 6.0–6.1, docs/SOURCES.md |
