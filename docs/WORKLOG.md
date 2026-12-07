@@ -1,6 +1,6 @@
 # Work log
 
-Each member adds their own entries, in date order, and commits them from their own GitHub account. The commit history is the second record of who did what.
+Each member adds their own entries, in date order. Work done together on one computer is committed with the member who did it as the author. The commit history is the second record of who did what.
 
 ## Before Week 7 (to 31 Oct 2026)
 
@@ -13,7 +13,7 @@ Each member adds their own entries, in date order, and commits them from their o
 | 2026-10-30 | Sayed Fadhul Hashem | Updated the role split: swapped Ali's and Mohamed's areas, and made each role one lead with the other two members as contributors | Commit 04dbe1b |
 | 2026-10-30 | Sayed Fadhul Hashem | Downloaded RealWaste and ran first checks: 4,752 images, class counts match, all readable and 524 × 524, no exact duplicates; found near-duplicate photos to handle in the split | docs/DATA.md |
 | 2026-10-30 | Sayed Fadhul Hashem | Wrote notebook section 2.0 (download with fingerprint check, image table, recount against the published counts) and the dataset-paths cell in 1.0 | Notebook 1.0 and 2.0 |
-| 2026-10-30 | Sayed Fadhul Hashem | Installed Python 3.12 and a project environment on the demo laptop; ran sections 1.0 and 2.0 there: 4,752 images, every class count matches | Notebook 2.0 outputs |
+| 2026-10-30 | Sayed Fadhul Hashem | Installed Python 3.12 and a project environment on the demo PC; ran sections 1.0 and 2.0 there: 4,752 images, every class count matches | Notebook 2.0 outputs |
 | 2026-10-30 | Sayed Fadhul Hashem | Rebalanced the roles: Mohamed now leads Grad-CAM (9.1) and the prediction-on-any-image cell (9.3); Ali leads transfer learning, error analysis and the conclusion | Commit 3276a90 |
 | 2026-10-30 | Sayed Fadhul Hashem | Wrote section 3.0: Figure 1 class balance (2.9 to 1; majority baseline 19.4%) with the decisions it drives, and Figure 2 privacy check of Paper and Cardboard photos | Commit 5b02e2b |
 | 2026-10-30 | Sayed Fadhul Hashem | Added the duplicate search and Figure 3 to 3.0: no identical files, 2 near-duplicate pairs (256-bit fingerprint, 24-bit cut-off checked by eye) | Notebook 3.0 |
@@ -30,3 +30,4 @@ Each member adds their own entries, in date order, and commits them from their o
 | Date | Member | Work done | Evidence |
 |---|---|---|---|
 | 2026-11-10 | Sayed Fadhul Hashem | Rewrote and simplified notebook sections 1.0 to 4.0 in the style of the course labs: one setup cell with the imports and seed (Lab 5), a one-line download, the image table and bar labels built as in Lab 1, a comparison loop for near-duplicates as in Lab 2A, and shorter split checks; removed code that was not needed and added comments through every cell. Re-ran the notebook: every earlier result is unchanged (test-set fingerprint e9c3df307b09) | Notebook 1.0–4.0, docs/SOURCES.md |
+| 2026-11-10 | Sayed Fadhul Hashem | Gave sections 1.0 to 4.0 owners for the next tasks: Ali Haji 1.0 and 2.0, Mohamed Alradhi 3.0, Sayed Fadhul Hashem 4.0; took the old role split out of the notebook, the README and the report notes | Commit 7c24f21, README.md |

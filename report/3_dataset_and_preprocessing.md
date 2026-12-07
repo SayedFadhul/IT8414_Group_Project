@@ -18,7 +18,7 @@ RealWaste [5], [6] contains 4,752 colour photos of waste received at the Whyte's
 
 The data have known limitations. All photos come from one site, and every one we viewed shows a single item or pile on a light concrete floor, so a model may learn this setting as well as the material. Miscellaneous Trash is a catch-all class of unrelated items, and the packaging and brands are Australian rather than Bahraini. A seeded check of 12 Paper and Cardboard photos found no readable name or address, but the Paper class contains envelopes (Section 6.5).
 
-[Fig. 1: Sample photos from each class. TO CONFIRM: export of Ali Haji's sample grid in notebook section 3.0.]
+[Fig. 1: Sample photos from each class. TO CONFIRM: export of the sample grid in notebook section 3.0.]
 
 ## 3.2 Exploratory data analysis
 
@@ -26,22 +26,22 @@ Fig. 2 shows the class balance. Plastic has 921 photos and Textile Trash 318, a 
 
 [Fig. 2: Images per class. Export of notebook Figure 1.]
 
-A SHA-256 hash of every file found no identical files. To find re-shots of the same item, we compared 256-bit difference hashes [7], which record where brightness rises between neighbouring pixels of a small greyscale copy, across every pair of photos. Only two pairs differ in fewer than 24 bits, each showing one item photographed twice (Fig. 3); the four closest pairs above this cut-off, at 26 and 29 bits, show different items. Each pair is kept inside one set (Section 3.4), so the model is never tested on a photo it has effectively seen. A hash cannot catch an item re-photographed from a very different angle (Section 6.4).
+To find identical photos and re-shots of the same item, we compared 256-bit difference hashes [7], which record where brightness rises between neighbouring pixels of a small greyscale copy, across every pair of photos. No two photos are identical (even the closest pair differs in 10 bits), and only two pairs differ in fewer than 24 bits, each showing one item photographed twice (Fig. 3); the four closest pairs above this cut-off, at 26 and 29 bits, show different items. Each pair is kept inside one set (Section 3.4), so the model is never tested on a photo it has effectively seen. A hash cannot catch an item re-photographed from a very different angle (Section 6.4).
 
 [Fig. 3: Near-duplicate pairs, then the closest pairs that are different items. Export of notebook Figure 3.]
 
-[TO CONFIRM: Mohamed Alradhi's image size and brightness figure and the augmentation choice it supports.]
+[TO CONFIRM: the image size and brightness figure and the augmentation choice it supports.]
 
 ## 3.3 Preprocessing pipeline
 
-1. **Integrity.** Every run checks the download's SHA-256 fingerprint and recounts the photos per class, so all results use identical data. [TO CONFIRM: number of unreadable images from Mohamed Alradhi's scan in notebook section 2.0.]
+1. **Integrity.** Every run checks the download's SHA-256 fingerprint and recounts the photos per class, so all results use identical data. [TO CONFIRM: number of unreadable images from the corrupt-image scan in notebook section 2.0.]
 2. **Encoding.** Class names become integer labels 0 to 8 in alphabetical order (Cardboard = 0, Vegetation = 8).
 3. **Resizing and scaling.** [TO CONFIRM when implemented] Photos are resized to 224 × 224, MobileNetV2's ImageNet input size [8], and scaled by fixed rules (divided by 255 for the baseline, mapped to −1 to 1 for MobileNetV2 [11]), so no statistic is learned from the data and no test information can leak into training.
 4. **Augmentation.** [TO CONFIRM when implemented] Random flips, rotations and zooms are applied to training photos only, to reduce overfitting on 2,851 training photos.
 
 ## 3.4 Train, validation and test split
 
-We split the data 60/20/20, the ratio the course recommends for datasets under 10,000 samples [9]. Following the same guidance, the split is stratified because the classes are imbalanced, and grouped so that each near-duplicate pair stays in one set. scikit-learn's `StratifiedGroupKFold` [10], applied twice, takes one of five folds as the test set and then one of the four remaining folds as the validation set. Every class's share in each set is within 0.1 percentage points of its overall share (Table II), and neither pair crosses two sets. A fixed seed (42) makes the split repeatable, and a fingerprint of the test-set file names (`e9c3df307b09`) shows whether another computer, running scikit-learn 1.9.1, produces the same split. The test set is used only once, for the final evaluation (Section 5.3).
+We split the data 60/20/20, the recommended ratio for datasets under 10,000 samples [9]. Following the same guidance, the split is stratified because the classes are imbalanced, and grouped so that each near-duplicate pair stays in one set. scikit-learn's `StratifiedGroupKFold` [10], applied twice, takes one of five folds as the test set and then one of the four remaining folds as the validation set. Every class's share in each set is within 0.1 percentage points of its overall share (Table II), and neither pair crosses two sets. A fixed seed (42) makes the split repeatable, and a fingerprint of the test-set file names (`e9c3df307b09`) shows whether another computer, running scikit-learn 1.9.1, produces the same split. The test set is used only once, for the final evaluation (Section 5.3).
 
 **Table II.** Split sizes and class shares (% of each set)
 

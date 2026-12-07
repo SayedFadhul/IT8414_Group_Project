@@ -6,17 +6,7 @@ We classify photos of landfill waste into nine material classes (cardboard, food
 
 ## Team
 
-Group leader: Sayed Fadhul Hashem. Tutor: Dr. Shomona Jacob.
-
-Each role has one lead, and the other two members contribute to it.
-
-| Role | Lead | Contributors | Notebook sections |
-|---|---|---|---|
-| A: Data preparation and evaluation | Sayed Fadhul Hashem | Ali Haji, Mohamed Alradhi | 2.0, 3.0, 4.0, 8.0 |
-| B: Baseline model, training and Grad-CAM | Mohamed Alradhi | Sayed Fadhul Hashem, Ali Haji | 1.0, 5.0, 7.0, 9.1, 9.3 |
-| C: Transfer learning and error analysis | Ali Haji | Sayed Fadhul Hashem, Mohamed Alradhi | 6.0, 9.2, 10.0 |
-
-Every code cell names the member who wrote it.
+Members: Sayed Fadhul Hashem (group leader), Ali Haji and Mohamed Alradhi. Tutor: Dr. Shomona Jacob.
 
 ## Repository contents
 
@@ -34,7 +24,7 @@ The dataset is not stored in this repository; see [docs/DATA.md](docs/DATA.md).
 
 ## How to reproduce
 
-To be completed as the work progresses: the environment, pinned library versions, and the steps to run the notebook on Google Colab and offline on a laptop.
+To be completed as the work progresses: the environment, pinned library versions, and the steps to run the notebook on Google Colab and offline on our own computer.
 
 ## Status
 
