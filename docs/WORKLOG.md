@@ -37,3 +37,4 @@ Each member adds their own entries, in date order. Work done together on one com
 | Date | Member | Work done | Evidence |
 |---|---|---|---|
 | 2026-11-30 | Ali Haji | Added TensorFlow and Keras to the 1.0 setup cell, with the image size (224 × 224) and the batch size (32) that every model uses | Notebook 1.0, docs/SOURCES.md |
+| 2026-11-30 | Sayed Fadhul Hashem | Installed TensorFlow 2.21.0 and Keras 3.13.2 in the project environment on the PC; loaded the training and validation photos as arrays at 224 × 224 in 4.0 (the test photos are not loaded) | Notebook 4.0, docs/SOURCES.md |
