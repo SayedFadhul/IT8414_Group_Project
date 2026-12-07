@@ -46,3 +46,4 @@ Each member adds their own entries, in date order. Work done together on one com
 | 2026-11-30 | Ali Haji | Started the MobileNetV2 model (6.0–6.1): the ImageNet base without its head, frozen, with the photos augmented and scaled to −1..1 first | Notebook 6.0–6.1, docs/SOURCES.md |
 | 2026-11-30 | Mohamed Alradhi | Added the new head to MobileNetV2 (6.1): GlobalAveragePooling2D, Dropout(0.2) and a Dense layer for the 9 classes | Notebook 6.1, docs/SOURCES.md |
 | 2026-11-30 | Sayed Fadhul Hashem | Wrote the two-step training (6.2): the new head first, then fine-tuning of the base's later layers at a learning rate of 0.00001 | Notebook 6.2, docs/SOURCES.md |
+| 2026-11-30 | Sayed Fadhul Hashem | Added the learning curves of both steps and a table comparing every model on the validation set (6.3), and a cell that saves the trained models | Notebook 6.3 |
