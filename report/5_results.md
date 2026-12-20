@@ -36,3 +36,9 @@ Table: Per-class test results of the final model (notebook 8.0) {#tab:perclass}
 | **Macro average** | **951** | **0.822** | **0.833** | **0.824** |
 
 ![Test-set confusion matrices of the baseline CNN (left) and the final model (right). Rows are the true classes and the diagonal holds the correct predictions (notebook 8.0).](figures/fig_confusion.png){#fig:confusion width=6.3}
+
+## 5.5 Error analysis
+
+The most common mistakes are Plastic called Glass (18 photos), Metal called Plastic (10), Plastic called Metal (9), Miscellaneous Trash called Textile Trash (8) and Cardboard called Paper (7). In [[fig:errors]] a clear plastic tray looks like glass, a glass jar seen from above shows mostly its lid, and a white cloth looks like paper; metal and plastic were also confused by every model in [@younis2024]. Seven of the twelve mistakes have confidence under 70%, so a low score could send a photo to a person to check.
+
+![Twelve test photos the final model got wrong, picked at random, with the true class, the prediction and its confidence (notebook 9.2).](figures/fig_errors.jpg){#fig:errors width=6.3}
