@@ -1,0 +1,20 @@
+# 2 Background and related work
+
+<!-- 2.1 and 2.4: Ali Haji. 2.2: all three members. 2.3: Mohamed Alradhi. -->
+
+## 2.2 Review of related approaches
+
+The four RealWaste studies in [[tab:published]] all fine-tune ImageNet models and report the same hard classes: Miscellaneous Trash scored lowest for Single et al. [@single2023], and every model in [@younis2024] confused metal with plastic.
+
+Table: Published results on RealWaste {#tab:published}
+
+| Study | Best model | Protocol | Result |
+|---|---|---|---|
+| Single et al., 2023 [@single2023] | Inception V3 (MobileNetV2: 88.15%) | 80/20 training and validation, separate test set | 89.19% test accuracy |
+| Younis and Obaid, 2024 [@younis2024] | EfficientNet | 50/20/30 split | 96.31% test accuracy |
+| Kumar et al., 2026 [@kumar2026] | ResNet101 | 70/15/15 split | 98.86% validation accuracy |
+| Qohhar et al., 2026 [@qohhar2026] | EfficientNet-B4 | Exact and near-duplicate check (MD5, pHash) | 93.26% accuracy, macro-F1 0.938 |
+
+The protocols differ, so the scores of 88% to 99% cannot be ranked directly. Kumar et al. report validation accuracy, the score that also guided their training [@kumar2026], only Qohhar et al. checked for duplicates, finding three near-duplicates [@qohhar2026], and most studies lead with accuracy, which can hide a weak small class.
+
+These studies shaped our design: near-duplicates stay in one set, the test set is used once, macro-F1 is the main metric so small classes count, and Grad-CAM [@selvaraju2017] checks whether a model looks at the item or the floor. We chose MobileNetV2 [@sandler2018] because Single et al. found it only about one point behind their best model.

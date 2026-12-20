@@ -1,0 +1,5 @@
+# Abstract
+
+<!-- Abstract: Sayed Fadhul Hashem. -->
+
+Landfill staff still sort waste mostly by eye. We built deep learning classifiers that name a waste item's material from one photo, using RealWaste, 4,752 landfill photos in nine classes. The photos were split 60/20/20, stratified by class, with the two near-duplicate pairs we found kept in one set. We compared a CNN trained from scratch, the same CNN with augmentation, dropout and early stopping, and MobileNetV2 pretrained on ImageNet, first frozen and then fine-tuned, and tuned six hyperparameters on the validation set. The baseline CNN overfitted (training accuracy 0.941, validation 0.516), and regularisation closed most of the gap and raised validation accuracy to 0.629. Transfer learning did much better: on the held-out test set the final model, MobileNetV2 fine-tuned from layer 70, reached 0.823 accuracy and 0.824 macro-F1, against 0.195 for always predicting the largest class. Its main errors are on Miscellaneous Trash, clear plastic taken for glass and items wrongly called Paper, and Grad-CAM shows that it sometimes looks at the floor. We recommend it as a second opinion for reception staff.
