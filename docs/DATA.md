@@ -1,66 +1,89 @@
-# Data
+# DATA: RealWaste dataset
 
-## Dataset
+IT8414 Group 3, Landfill Waste Sorting with Deep Learning.
 
-| Item | Detail |
-|---|---|
-| Name | RealWaste |
-| Source | UCI Machine Learning Repository: https://archive.ics.uci.edu/dataset/908/realwaste |
-| DOI | 10.24432/C5SS4G |
-| Licence | CC BY-NC-SA 4.0 according to the authors' README inside the archive; the UCI page lists CC BY 4.0. Both allow our non-commercial academic use with attribution, and we do not redistribute the images. |
-| Download | `realwaste.zip`, 688,545,323 bytes (656.6 MB) |
-| SHA-256 of the zip | `1EDE08B32358EE62065BCC1C8CB47A2ECE04E8DFF5B1FB53342BB8750895B2F3` (downloaded 30 Oct 2026) |
-| Images | 4,752 colour photos, 524 × 524 pixels |
-| Classes | 9 (counts below) |
-| Collected at | The point of reception of a landfill: Whyte's Gully Waste and Resource Recovery facility, Wollongong, NSW, Australia |
+The dataset is 656.6 MB, so it is not included in the submission. The notebook downloads it by itself on the first run. This file gives the link, the licence and the preparation steps.
 
-| Class | Images |
-|---|---|
-| Plastic | 921 |
-| Metal | 790 |
-| Paper | 500 |
-| Miscellaneous Trash | 495 |
-| Cardboard | 461 |
-| Vegetation | 436 |
-| Glass | 420 |
-| Food Organics | 411 |
-| Textile Trash | 318 |
-| **Total** | **4,752** |
 
-These are the counts published on the UCI page and in the archive's README, and our download matches them exactly. The notebook recounts the files in section 2.0.
+## 1. Source
 
-## Citation
+- Name: RealWaste
+- Link: https://archive.ics.uci.edu/dataset/908/realwaste
+- Publisher: UCI Machine Learning Repository, doi: 10.24432/C5SS4G
+- Authors: S. Single, S. Iranmanesh and R. Raad
+- Where the photos come from: the reception point of the Whyte's Gully landfill in Wollongong, Australia
+- File: realwaste.zip, 688,545,323 bytes
+- SHA-256 of the zip: 1EDE08B32358EE62065BCC1C8CB47A2ECE04E8DFF5B1FB53342BB8750895B2F3
 
-[1] S. Single, S. Iranmanesh, and R. Raad, "RealWaste: A novel real-life data set for landfill waste classification using deep learning," *Information*, vol. 14, no. 12, p. 633, 2023.
+Cite it as:
 
-[2] S. Single, S. Iranmanesh, and R. Raad, "RealWaste," UCI Machine Learning Repository, 2023. doi: 10.24432/C5SS4G.
+[1] S. Single, S. Iranmanesh, and R. Raad, "RealWaste: A novel real-life data set for landfill waste classification using deep learning," Information, vol. 14, no. 12, p. 633, 2023.
 
-## How to get the data
 
-1. Download `realwaste.zip` from the UCI page above.
-2. Extract it into a `data/` folder at the top of this repository. This creates `data/realwaste-main/RealWaste/`, with one folder per class, for example `data/realwaste-main/RealWaste/Food Organics/Food Organics_81.jpg`.
-3. `data/` is listed in `.gitignore`, so the images are never committed.
+## 2. Licence
 
-Notebook sections 1.0 (paths) and 2.0 do these steps automatically: they download the zip if it is missing, check its SHA-256 fingerprint, unzip it and recount the images per class. Section 4.0 then makes the split described below.
+The authors' README inside the zip gives CC BY-NC-SA 4.0. The UCI page shows CC BY 4.0. We follow the stricter one, CC BY-NC-SA 4.0. Our use is non-commercial and for study, we credit the authors, and we do not share the photos themselves.
 
-## Split (notebook section 4.0)
 
-| Set | Images | Share |
-|---|---|---|
-| Training | 2,851 | 60.0% |
-| Validation | 950 | 20.0% |
-| Test | 951 | 20.0% |
+## 3. What is in it
 
-The split is stratified by class and grouped, so near-duplicate pairs stay in one set (scikit-learn `StratifiedGroupKFold`, seed 42). Every class's share in each set is within 0.1 percentage points of its overall share. The notebook prints a test-set fingerprint, `e9c3df307b09` (the first 12 characters of the SHA-256 of the sorted test file names). A run that prints a different value has a different split.
+4,752 colour photos (JPEG, 524 x 524 pixels), one folder per class:
 
-## First checks (30 Oct 2026)
+    Plastic               921
+    Metal                 790
+    Paper                 500
+    Miscellaneous Trash   495
+    Cardboard             461
+    Vegetation            436
+    Glass                 420
+    Food Organics         411
+    Textile Trash         318
+    Total               4,752
 
-- All 4,752 files are JPEGs that open without errors. All are 524 × 524 pixels in 3-channel colour, and file sizes range from 48 KB to 243 KB.
-- No two files are byte-for-byte identical. Notebook section 3.0 confirms that no two photos are identical: even the closest pair differs in 10 of 256 fingerprint bits.
-- Two near-duplicate pairs exist. Notebook section 3.0 (Figure 3) compares every pair of photos with a 256-bit image fingerprint and finds `Food Organics_81/82` and `Metal_216/217`, each the same item photographed twice. Section 4.0 keeps each pair in one set, so the test set holds no copies of training photos.
-- The photos we inspected show a single item or pile on a light concrete floor. The analysis in section 3.0 will check this across the dataset.
+The largest class is 2.9 times the smallest. Always guessing Plastic would be right 19.4% of the time, so any model has to beat that.
 
-## Notes
 
-- The same dataset is also listed on IEEE DataPort (CC BY-NC-SA 4.0), where it needs a subscription. We use the UCI copy.
-- Full-size images are available from the dataset's authors on request. We use the 524 × 524 release.
+## 4. Preparation script
+
+The preparation script is the first part of the notebook (IT8414_Group03_WasteSorting.ipynb). Run sections 1.0 to 4.0 in order. Nothing has to be downloaded by hand.
+
+1. Section 1.0 sets the paths. On Colab the zip goes to data/realwaste.zip. On a PC it goes to ../data/realwaste.zip, a data folder one level above the notebook's folder.
+2. Section 2.0 downloads the zip if it is missing, stops if its SHA-256 does not match the value above, unzips it, makes a table with one row per photo, recounts the classes against the published counts and opens every photo to check that none is broken.
+3. Section 3.0 finds near-duplicate photos (the same item photographed twice) with a 256-bit image fingerprint.
+4. Section 4.0 splits the photos and loads the training and validation photos at 224 x 224 pixels.
+
+The download step in section 2.0 is:
+
+    urllib.request.urlretrieve(DATA_URL, ZIP_PATH)
+    with open(ZIP_PATH, "rb") as f:
+        digest = hashlib.sha256(f.read()).hexdigest()
+    assert digest == ZIP_SHA256, "Wrong or broken zip: delete it and run again"
+    shutil.unpack_archive(ZIP_PATH, DATA_DIR)
+
+where DATA_URL is https://archive.ics.uci.edu/static/public/908/realwaste.zip.
+
+To work without internet (for example on the demo computer), put realwaste.zip in the data folder first. Section 2.0 then skips the download and only checks and unzips it.
+
+
+## 5. Split
+
+The split is 60% training, 20% validation and 20% test, with seed 42:
+
+    Training     2,851 photos
+    Validation     950 photos
+    Test           951 photos
+
+- It is stratified, so every class has the same share in each set (within 0.1 percentage points).
+- It is grouped, so the two near-duplicate pairs (Food Organics_81 and _82, Metal_216 and _217) each stay in one set, and the test set has no copy of a training photo.
+- It uses scikit-learn 1.9.1 (StratifiedGroupKFold). Another version can give a different split.
+- The notebook prints a test-set fingerprint. It must be e9c3df307b09. Any other value means a different split.
+- The test photos are loaded only in section 8.0, once, after all tuning is done.
+
+
+## 6. Checks we ran
+
+- All 4,752 photos open without errors, and all are 524 x 524 RGB (section 2.0).
+- The class counts match the published counts exactly (section 2.0).
+- No two photos are identical. The closest pair differs in 10 of 256 fingerprint bits (section 3.0).
+- Every photo shows one item or pile on the same light concrete floor. The median brightness of the photo edges is 160 to 184 out of 255 in every class (section 3.0, Figure 5).
+- The Paper class includes envelopes and letters, but no name or address can be read at 524 x 524 (section 3.0, Figure 2).
