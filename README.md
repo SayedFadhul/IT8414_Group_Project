@@ -10,12 +10,12 @@ We sort photos of landfill waste into nine materials (cardboard, food organics, 
 
 ## 1. Files
 
-- IT8414_Group03_WasteSorting_Report.pdf: the report.
-- IT8414_Group03_WasteSorting.ipynb: the notebook, sections 1.0 to 10.0, with all outputs saved.
-- IT8414_Group03_WasteSorting_Notebook.pdf: a PDF export of the same notebook, for reading without Jupyter.
-- IT8414_Group03_WasteSorting_Slides.pptx: the presentation slides, with speaker notes.
+- IT8414_G3_Report.pdf: the report.
+- IT8414_G3_Notebook.ipynb: the notebook, sections 1.0 to 10.0, with all outputs saved.
+- IT8414_G3_Notebook.pdf: a PDF export of the same notebook, for reading without Jupyter.
+- IT8414_G3_Slides.pptx: the presentation slides, with speaker notes.
 - DATA.md: the dataset link, licence and preparation steps.
-- IT8414_Group03_WasteSorting_WorkLog.pdf: our weekly work log. The commit history is on GitHub: https://github.com/SayedFadhul/IT8414_Group_Project/commits/main
+- IT8414_G3_WorkLog.pdf: our weekly work log. The commit history is on GitHub: https://github.com/SayedFadhul/IT8414_Group_Project/commits/main
 - README.md: this file.
 
 On GitHub the same files sit in folders: notebooks/ (notebook and PDF export), report/, slides/ and docs/ (DATA.md, work log, sources).
@@ -44,7 +44,7 @@ scikit-learn must be 1.9.1 on both, because another version can give a different
 
 Option A: Google Colab (what we used)
 
-1. Open the notebook in Colab: https://colab.research.google.com/github/SayedFadhul/IT8414_Group_Project/blob/main/notebooks/IT8414_Group03_WasteSorting.ipynb
+1. Open the notebook in Colab: https://colab.research.google.com/github/SayedFadhul/IT8414_Group_Project/blob/main/notebooks/IT8414_G3_Notebook.ipynb
 2. Choose Runtime > Change runtime type > T4 GPU.
 3. Choose Runtime > Run all.
 

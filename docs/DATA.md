@@ -45,7 +45,7 @@ The largest class is 2.9 times the smallest. Always guessing Plastic would be ri
 
 ## 4. Preparation script
 
-The preparation script is the first part of the notebook (IT8414_Group03_WasteSorting.ipynb). Run sections 1.0 to 4.0 in order. Nothing has to be downloaded by hand.
+The preparation script is the first part of the notebook (IT8414_G3_Notebook.ipynb). Run sections 1.0 to 4.0 in order. Nothing has to be downloaded by hand.
 
 1. Section 1.0 sets the paths. On Colab the zip goes to data/realwaste.zip. On a PC it goes to ../data/realwaste.zip, a data folder one level above the notebook's folder.
 2. Section 2.0 downloads the zip if it is missing, stops if its SHA-256 does not match the value above, unzips it, makes a table with one row per photo, recounts the classes against the published counts and opens every photo to check that none is broken.
