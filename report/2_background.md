@@ -4,33 +4,31 @@
 
 ## 2.1 Application domain overview
 
-Landfills still identify waste mostly by visual inspection, weighing and manual sorting, which are subjective, labour-heavy and hard to scale [@single2023]. A classifier where trucks unload could give staff a quick second opinion.
+Landfills still identify waste mostly by sight, weighing and hand sorting, which is slow and depends on the person [@single2023]. A classifier where trucks unload could give staff a quick second opinion.
 
 ## 2.2 Review of related approaches
 
-The four RealWaste studies in [[tab:published]] all fine-tune ImageNet models and report the same hard classes: Miscellaneous Trash scored lowest for Single et al. [@single2023], and every model in [@younis2024] confused metal with plastic.
+[[tab:published]] lists four studies on RealWaste. All of them fine-tune ImageNet models, and they find the same hard classes. Miscellaneous Trash scored lowest for [@+single2023], and metal and plastic were confused by all the models of [@+younis2024].
 
 Table: Published results on RealWaste {#tab:published}
 
 | Study | Best model | Protocol | Result |
 |---|---|---|---|
-| Single et al., 2023 [@single2023] | Inception V3 (MobileNetV2: 88.15%) | 80/20 training and validation, separate test set | 89.19% test accuracy |
-| Younis and Obaid, 2024 [@younis2024] | EfficientNet | 50/20/30 split | 96.31% test accuracy |
-| Kumar et al., 2026 [@kumar2026] | ResNet101 | 70/15/15 split | 98.86% validation accuracy |
-| Qohhar et al., 2026 [@qohhar2026] | EfficientNet-B4 | Exact and near-duplicate check (MD5, pHash) | 93.26% accuracy, macro-F1 0.938 |
+| [@+single2023] | Inception V3 (MobileNetV2: 88.15%) | 80/20 training and validation, separate test set | 89.19% test accuracy |
+| [@+younis2024] | EfficientNet | 50/20/30 split | 96.31% test accuracy |
+| [@+kumar2026] | ResNet101 | 70/15/15 split | 98.86% validation accuracy |
+| [@+qohhar2026] | EfficientNet-B4 | Exact and near-duplicate check | 93.26% accuracy, macro-F1 0.938 |
 
-The protocols differ, so the scores of 88% to 99% cannot be ranked directly. Kumar et al. report validation accuracy, the score that also guided their training [@kumar2026], only Qohhar et al. checked for duplicates, finding three near-duplicates [@qohhar2026], and most studies lead with accuracy, which can hide a weak small class.
-
-These studies shaped our design: near-duplicates stay in one set, the test set is used once, macro-F1 is the main metric so small classes count, and Grad-CAM [@selvaraju2017] checks whether a model looks at the item or the floor. We chose MobileNetV2 [@sandler2018] because Single et al. found it only about one point behind their best model.
+The studies split the data in different ways, so their scores of 88% to 99% cannot be compared directly. [@+kumar2026] report validation accuracy, only [@+qohhar2026] checked for duplicates, and most studies report accuracy, which can hide a weak small class. So we keep near-duplicates in one set, use the test set only once, use macro-F1 as the main metric, and use Grad-CAM to check what the model looks at.
 
 ## 2.3 Theoretical basis of the selected architectures
 
-A convolutional layer slides K small filters (3 × 3 in our CNN) over the image, and each output is the weighted sum of one patch plus a bias. Each filter is shared across positions, so a layer needs only (F × F × C~in~ + 1) × K parameters: 896 in our first layer, while one dense neuron on a 224 × 224 colour photo needs 150,529 [@goodfellow2016]. ReLU, max(0, z), keeps positive values and, unlike sigmoid, does not shrink gradients in deep networks. Max pooling keeps the largest value in each 2 × 2 block, halving the height and width. Stacked blocks learn edges and colour blobs, then textures, object parts and whole objects, and softmax turns the nine final scores into probabilities that add up to 1.
+A convolutional layer slides small filters, 3 × 3 in our CNN, over the image. Each output is the weighted sum of one patch plus a bias. The same filter is used at every position, so a layer needs only (F × F × C~in~ + 1) × K parameters, which is 896 in our first layer. ReLU, max(0, z), keeps positive values and passes gradients well in deep networks. Max pooling keeps the largest value in each 2 × 2 block and halves the height and width. The first blocks learn edges and colour blobs, and later blocks learn textures, object parts and whole objects. Softmax turns the nine final scores into probabilities.
 
-Training minimises categorical cross-entropy, −log of the probability given to the true class, in its sparse form because our labels are the integers 0 to 8. For each batch of 32 photos the forward pass predicts, the loss measures the error, backpropagation applies the chain rule to give every weight its gradient, and Adam updates the weights using momentum and an adaptive learning rate per weight [@kingma2015]. Dropout switches off random neurons during training so the network cannot rely on a few [@srivastava2014].
+Training minimises categorical cross-entropy, which is −log of the probability given to the true class. We use the sparse version because our labels are the integers 0 to 8. For each batch, the forward pass makes predictions, backpropagation uses the chain rule to find the gradient of every weight, and the Adam optimiser updates the weights. Dropout switches off random neurons during training so the network cannot depend on a few of them.
 
-MobileNetV2 stacks inverted residual blocks: a 1 × 1 convolution widens the input, a 3 × 3 depthwise convolution filters each channel on its own and a linear 1 × 1 convolution narrows it again, with a skip connection around the block [@sandler2018]. This needs far fewer parameters than standard convolutions. Transfer learning freezes the ImageNet base and trains a new head; fine-tuning then trains the later layers with a small learning rate, so they adapt without losing what they learned [@tftransfer].
+MobileNetV2 [@sandler2018] is a small network built for phones. Its blocks use depthwise convolutions, which filter each channel on its own, so it needs far fewer parameters than a normal CNN of the same depth. In transfer learning we freeze its ImageNet base and train a new head. In fine-tuning we then also train the later layers with a small learning rate.
 
 ## 2.4 Justification of the chosen approach
 
-With 2,851 training photos a CNN trained from scratch has little to learn from, so we compare it with transfer learning; a dense network on raw pixels would ignore where things are and need far more parameters. Larger pretrained models score higher on RealWaste, but MobileNetV2 has 3.5 million parameters (Inception V3 23.9 million, ResNet50 25.6 million) and is the fastest of the three on a CPU [@kerasapps], which suits a reception point with an ordinary computer.
+With only 2,851 training photos, a CNN trained from scratch has little data to learn from, so we compare it with transfer learning. Larger models scored higher in [[tab:published]], but [@+single2023] found MobileNetV2 only about one point behind their best model. Our MobileNetV2 model has 2.3 million parameters and trains in about two minutes on a T4 GPU, so it can run on an ordinary computer.
