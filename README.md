@@ -70,7 +70,7 @@ Section 4.0 prints the test-set fingerprint `e9c3df307b09`. Section 8.0 gives th
 | MobileNetV2 fine-tuned from layer 100 | 0.820 | 0.823 |
 | MobileNetV2 fine-tuned from layer 70 (final) | 0.823 | 0.824 |
 
-GPU training is not exactly the same every time, so a new run can change the scores a little.
+GPU training is not exactly the same every time, so a new run gives different scores. In our second run the two MobileNetV2 models moved by less than 0.01, and the two CNNs by up to 0.06.
 
 
 ## Trying a new photo
