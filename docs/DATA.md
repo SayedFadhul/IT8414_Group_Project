@@ -14,7 +14,7 @@ The dataset is not included because of its size (656.6 MB). The notebook downloa
 
 ## Licence
 
-CC BY-NC-SA 4.0, as given in the authors' README inside the zip. Our use is non-commercial and for study, we credit the authors, and we do not share the photos.
+CC BY-NC-SA 4.0, as given in the authors' README inside the zip. The UCI page lists CC BY 4.0, so we follow the stricter one. Our use is non-commercial and for study, we credit the authors, and we do not share the photos.
 
 
 ## Contents

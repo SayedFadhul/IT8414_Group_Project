@@ -15,7 +15,7 @@ We sort photos of landfill waste into nine materials using the RealWaste dataset
 
 | File | What it is |
 |---|---|
-| IT8414_G3_Report.pdf | The report |
+| IT8414_G3_Report.pdf | The report, with the cover sheet and the signed contribution statement |
 | IT8414_G3_Notebook.ipynb | The notebook, with all outputs |
 | IT8414_G3_Notebook.pdf | The same notebook as a PDF |
 | IT8414_G3_Slides.pptx | The presentation slides |
