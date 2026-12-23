@@ -20,7 +20,7 @@ Grad-CAM [@selvaraju2017] uses the gradients of the predicted class to show whic
 
 ## 6.4 Limitations
 
-All photos come from one Australian landfill with one kind of floor, so the results may not hold in Bahrain, where the lighting, background and packaging are different. Each photo also shows one kind of waste, while real loads are mixed. Our duplicate check can miss an item photographed again from a very different angle. Finally, each setting was trained only once, so small differences in [[tab:tuning]] are not reliable. We ran the notebook a second time to check this. The same final model was chosen, with a validation macro-F1 of 0.811, but the regularised CNN fell from 0.608 to 0.548, below its run with weaker augmentation.
+All photos come from one Australian landfill with one kind of floor, so the results may not hold in Bahrain, where the lighting, background and packaging are different. Each photo also shows one kind of waste, while real loads are mixed. Our duplicate check can miss an item photographed again from a very different angle. Finally, each setting was trained only once, so small differences in [[tab:tuning]] are not reliable. We ran the notebook a second time to check this. The same final model was chosen, with a validation macro-F1 of 0.811, but the regularised CNN fell from 0.608 to 0.548, below its run with weaker augmentation. This second run is separate: all our other results come from the submitted notebook.
 
 ## 6.5 Ethical, privacy and bias considerations
 
