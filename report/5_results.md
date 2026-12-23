@@ -6,15 +6,15 @@
 
 The baseline overfits ([[fig:curves_cnn]]). Its validation loss is lowest at epoch 4 and then rises while the training loss keeps falling, and it ends with 0.941 training and 0.516 validation accuracy. Regularisation cut the gap between them from 0.426 to 0.074 and raised validation accuracy to 0.629 and macro-F1 from 0.502 to 0.608. Early stopping ended training at epoch 24 and kept the weights of epoch 19.
 
-![Learning curves of the baseline CNN (top) and the regularised CNN (bottom). The red line marks the lowest validation loss (notebook 5.3 and 5.4).](figures/fig_curves_cnn.png){#fig:curves_cnn width=4.9}
-
 MobileNetV2 reached about 0.65 validation accuracy after its first epoch, which is higher than the regularised CNN ever reached, and 0.781 after step 1 ([[fig:curves_mobilenet]]). At first its validation accuracy is above its training accuracy, because augmentation and dropout are only active during training. Fine-tuning raised validation accuracy and macro-F1 to 0.807.
 
-![Learning curves of MobileNetV2 with a frozen base (top) and while fine-tuning (bottom) (notebook 6.3).](figures/fig_curves_mobilenet.png){#fig:curves_mobilenet width=4.9}
+![Learning curves of the baseline CNN (top) and the regularised CNN (bottom). The red line marks the epoch with the lowest validation loss (notebook 5.3 and 5.4).](figures/fig_curves_cnn.png){#fig:curves_cnn width=6.2}
+
+![Learning curves of MobileNetV2 with a frozen base (top) and while fine-tuning (bottom) (notebook 6.3).](figures/fig_curves_mobilenet.png){#fig:curves_mobilenet width=6.2}
 
 ## 5.2 Hyperparameter experiment table
 
-A learning rate of 0.01 was too high, and the CNN predicted Plastic for every photo ([[tab:tuning]]). A rate of 0.0001 overfitted less and raised macro-F1 to 0.558, while the batch size changed little. No dropout or augmentation change beat the regularised CNN's starting settings, and class weights did not help MobileNetV2. Fine-tuning from layer 70 scored highest with 0.810, so it became the final model, although its lead of 0.003 is within the chance range.
+A learning rate of 0.01 was too high, and the CNN predicted Plastic for every photo ([[tab:tuning]]). A rate of 0.0001 overfitted less and raised macro-F1 from 0.502 to 0.558, and a batch of 64 raised it to 0.541, but both batch sizes still overfitted. No dropout or augmentation change beat the regularised CNN's starting settings, and class weights did not help MobileNetV2. Fine-tuning from layer 70 scored highest with 0.810, so it became the final model, although its lead of 0.003 is within the chance range.
 
 Table: Hyperparameter experiments on the validation set (notebook 7.4). Rows 1, 6 and 11 are the starting models. {#tab:tuning}
 
@@ -37,7 +37,7 @@ Table: Hyperparameter experiments on the validation set (notebook 7.4). Rows 1, 
 
 ## 5.3 Test-set performance
 
-The test set was used once, after the final model was chosen ([[tab:test]]). The final model scored 0.823 ± 0.012 accuracy and 0.824 macro-F1, more than four times the 0.195 of always predicting Plastic. These scores are close to its validation scores of 0.811 and 0.810. The first MobileNetV2 run scored almost the same, and both CNNs were far behind.
+The test set was used once, after the final model was chosen ([[tab:test]]). The final model scored 0.823 ± 0.012 accuracy, more than four times the 0.195 of always predicting Plastic, and 0.824 macro-F1. Both are close to its validation scores of 0.811 and 0.810. The first MobileNetV2 run scored almost the same, and both CNNs were far behind.
 
 Table: Test-set results on 951 photos (notebook 8.0). Precision, recall and F1 are macro averages. {#tab:test}
 
@@ -74,4 +74,4 @@ Table: Per-class test results of the final model (notebook 8.0) {#tab:perclass}
 
 The most common mistakes are Plastic called Glass (18 photos), Metal called Plastic (10), Plastic called Metal (9), Miscellaneous Trash called Textile Trash (8) and Cardboard called Paper (7). In [[fig:errors]] a clear plastic tray looks like glass, a glass jar seen from above shows mostly its lid, and a white cloth looks like paper. Seven of these twelve mistakes have a confidence under 70%, so a low confidence could be used to send a photo to a person to check.
 
-![Twelve test photos the final model got wrong, picked at random, with the true class, the prediction and its confidence (notebook 9.2).](figures/fig_errors.jpg){#fig:errors width=6.3}
+![Twelve test photos the final model got wrong, picked at random, with the true class, the class the model called it and its confidence (notebook 9.2).](figures/fig_errors.jpg){#fig:errors width=6.3}

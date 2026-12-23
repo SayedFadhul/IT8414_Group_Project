@@ -4,11 +4,11 @@
 
 ## 2.1 Application domain overview
 
-Landfills still identify waste mostly by sight, weighing and hand sorting, which is slow and depends on the person [@single2023]. A classifier where trucks unload could give staff a quick second opinion.
+Waste is still identified mostly by sight, by weighing and by hand sorting, which takes a lot of labour and depends on the person [@single2023]. A classifier where trucks unload could give staff a quick second opinion.
 
 ## 2.2 Review of related approaches
 
-[[tab:published]] lists four studies on RealWaste. All of them fine-tune ImageNet models, and they find the same hard classes. Miscellaneous Trash scored lowest for [@+single2023], and metal and plastic were confused by all the models of [@+younis2024].
+[[tab:published]] lists four studies on RealWaste. All of them fine-tune pretrained CNNs. Miscellaneous Trash was the hardest class for [@+single2023], and all the models of [@+younis2024] confused metal with plastic.
 
 Table: Published results on RealWaste {#tab:published}
 
@@ -17,9 +17,9 @@ Table: Published results on RealWaste {#tab:published}
 | [@+single2023] | Inception V3 (MobileNetV2: 88.15%) | 80/20 training and validation, separate test set | 89.19% test accuracy |
 | [@+younis2024] | EfficientNet | 50/20/30 split | 96.31% test accuracy |
 | [@+kumar2026] | ResNet101 | 70/15/15 split | 98.86% validation accuracy |
-| [@+qohhar2026] | EfficientNet-B4 | Exact and near-duplicate check | 93.26% accuracy, macro-F1 0.938 |
+| [@+qohhar2026] | EfficientNet-B4 | 70/20/10 split, near-duplicates removed | 93.26% test accuracy, macro-F1 0.938 |
 
-The studies split the data in different ways, so their scores of 88% to 99% cannot be compared directly. [@+kumar2026] report validation accuracy, only [@+qohhar2026] checked for duplicates, and most studies report accuracy, which can hide a weak small class. So we keep near-duplicates in one set, use the test set only once, use macro-F1 as the main metric, and use Grad-CAM to check what the model looks at.
+The studies split the data in different ways, so their scores of 88% to 99% cannot be compared directly. [@+kumar2026] report validation accuracy, only [@+qohhar2026] describe a duplicate check, and the headline score is accuracy, which can hide a weak small class. So we keep near-duplicates in one set, use the test set only once, use macro-F1 as the main metric, and use Grad-CAM to check what the model looks at.
 
 ## 2.3 Theoretical basis of the selected architectures
 
@@ -31,4 +31,4 @@ MobileNetV2 [@sandler2018] is a small network built for phones. Its blocks use d
 
 ## 2.4 Justification of the chosen approach
 
-With only 2,851 training photos, a CNN trained from scratch has little data to learn from, so we compare it with transfer learning. Larger models scored higher in [[tab:published]], but [@+single2023] found MobileNetV2 only about one point behind their best model. Our MobileNetV2 model has 2.3 million parameters and trains in about two minutes on a T4 GPU, so it can run on an ordinary computer.
+With only 2,851 training photos, a CNN trained from scratch has little data to learn from, so we compare it with transfer learning. Larger models scored higher in [[tab:published]], but [@+single2023] found MobileNetV2 only about one point behind their best model. Our MobileNetV2 model has only 2.3 million parameters, so it trains in about two minutes on a T4 GPU and is small enough to make predictions on an ordinary computer.

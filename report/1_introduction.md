@@ -21,4 +21,4 @@ Each photo shows one item or pile with one label, so photos with several items a
 
 ## 1.4 Report structure
 
-Section 2 gives the background, Section 3 the data, Section 4 the method, Section 5 the results, Section 6 the discussion and Section 7 the conclusion.
+Section 2 gives the background, Section 3 the data, Section 4 the method, Section 5 the results, Section 6 the discussion and Section 7 the conclusion. The appendices hold the contribution statement ([[tab:contrib]]), the work log ([[tab:worklog]]) and the sources we adapted ([[tab:sources]]).

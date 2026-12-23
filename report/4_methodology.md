@@ -44,11 +44,11 @@ Table: MobileNetV2 transfer model before fine-tuning (notebook 6.1) {#tab:transf
 
 ## 4.4 Training configuration
 
-All models use sparse categorical cross-entropy, the Adam optimiser with a learning rate of 0.001, and a batch size of 32. Fine-tuning uses a learning rate of 0.00001. The baseline trains for a fixed 15 epochs so that any overfitting shows. The other models use early stopping with a patience of 5 epochs and keep their best weights. We trained on Google Colab with a T4 GPU and set seed 42 before building each model.
+All models use sparse categorical cross-entropy, the Adam optimiser with a learning rate of 0.001, and a batch size of 32. Fine-tuning uses a learning rate of 0.00001. The baseline trains for a fixed 15 epochs so that any overfitting shows. The other models use early stopping with a patience of 5 epochs and keep their best weights. The regularised CNN can train for up to 25 epochs, and MobileNetV2 for up to 10 with the frozen base and 5 more while fine-tuning. We trained on Google Colab with a T4 GPU and set seed 42 before building each model.
 
 ## 4.5 Hyperparameter tuning strategy
 
-We tuned six hyperparameters, two for each model. These were the learning rate and batch size of the baseline, the dropout rate and augmentation strength of the regularised CNN, and the class weights and fine-tune depth of MobileNetV2. Trying every combination of three values would need 3^6^ = 729 runs, so we changed one hyperparameter at a time, one step below and one step above its starting value. All runs were compared on validation macro-F1, and the best MobileNetV2 run became the final model. With 950 validation photos a score can move by 1 to 2 points by chance, √(p(1 − p)/n), so we do not treat smaller differences as real.
+We tuned six hyperparameters, two for each model. These were the learning rate and batch size of the baseline, the dropout rate and augmentation strength of the regularised CNN, and the class weights and fine-tune depth of MobileNetV2. Trying every combination of three values would need 3^6^ = 729 runs, so we changed one hyperparameter at a time. Five of them got one value below and one above the starting value, and class weights were simply switched on, which makes 11 runs. All runs were compared on validation macro-F1, and the best MobileNetV2 run became the final model. With 950 validation photos a score can move by 1 to 2 points by chance, √(p(1 − p)/n), so we do not treat smaller differences as real.
 
 ## 4.6 Evaluation metrics and justification
 
