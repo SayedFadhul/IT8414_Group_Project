@@ -5,7 +5,8 @@ The dataset is not included because of its size (656.6 MB). The notebook downloa
 ## Source
 
 - Name: RealWaste
-- Link: https://archive.ics.uci.edu/dataset/908/realwaste
+- Dataset page: https://archive.ics.uci.edu/dataset/908/realwaste
+- Download link: https://archive.ics.uci.edu/static/public/908/realwaste.zip
 - Publisher: UCI Machine Learning Repository, doi: 10.24432/C5SS4G
 - Authors: S. Single, S. Iranmanesh and R. Raad
 - Photos taken at: the Whyte's Gully landfill, Wollongong, Australia

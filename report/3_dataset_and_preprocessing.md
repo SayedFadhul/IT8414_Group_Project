@@ -6,7 +6,7 @@
 
 RealWaste [@uci2023], published on the UCI Machine Learning Repository, consists of 4,752 colour images (524×524 pixels) of waste from the Whyte’s Gully landfill (Wollongong, Australia), each labelled with one of nine material types ([[fig:classes]]). The licence is CC BY-NC-SA 4.0 (non-commercial) according to its README file, however, the UCI website states CC BY 4.0. We use the more restrictive licence.
 
-![One photo of each class (notebook 3.0).](figures/fig_classes_strip.jpg){#fig:classes width=6.3}
+![One photo of each class (notebook 3.0). [[fig:balance]] shows how many photos each class has.](figures/fig_classes_strip.jpg){#fig:classes width=6.3}
 
 ## 3.2 Exploratory data analysis
 

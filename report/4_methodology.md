@@ -12,19 +12,21 @@
 
 The baseline CNN ([[tab:baseline]]) comprises 4 blocks (3×3 convolution with ReLU followed by 2×2 max-pooling). Filters increase from 32 to 128 and the image is reduced from 224 to 12 pixels (per side). The output is then flattened and fed into a 64 unit ‘Dense’ layer and 9 unit softmax layer. 1,179,712 of the 1,421,129 model parameters are in this ‘Dense’ layer. It would require around 5.5 million parameters if only 3 blocks were used, therefore we use 4.
 
-Table: Baseline CNN layers (notebook 5.1) {#tab:baseline}
+Table: Layers of the baseline CNN, and the two layers the regularised CNN adds (notebook 5.1 and 5.4) {#tab:baseline}
 
 | Layer | Output shape | Parameters |
 |---|---|---|
+| Augmentation, regularised CNN only | 224 × 224 × 3 | 0 |
 | Rescaling 1/255 | 224 × 224 × 3 | 0 |
 | Block 1: Conv2D with 32 filters, max pooling | 111 × 111 × 32 | 896 |
 | Block 2: Conv2D with 64 filters, max pooling | 54 × 54 × 64 | 18,496 |
 | Block 3: Conv2D with 128 filters, max pooling | 26 × 26 × 128 | 73,856 |
 | Block 4: Conv2D with 128 filters, max pooling | 12 × 12 × 128 | 147,584 |
 | Flatten | 18,432 | 0 |
+| Dropout 0.5, regularised CNN only | 18,432 | 0 |
 | Dense 64, ReLU | 64 | 1,179,712 |
 | Dense 9, softmax | 9 | 585 |
-| **Total** | | **1,421,129** |
+| **Total, the same for both CNNs** | | **1,421,129** |
 
 ## 4.3 Improved model architectures
 
