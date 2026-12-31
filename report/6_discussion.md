@@ -4,24 +4,24 @@
 
 ## 6.1 Interpretation of results against the objectives
 
-All four objectives were met. The split has no leakage, six hyperparameters were tuned on three models, and the final model's test scores are close to its validation scores. Grad-CAM and the error analysis show where the model fails and suggest why.
+All four objectives were achieved. We found no leakage in the split, six hyperparameters were optimised for three models and test performance was similar to validation performance. Grad-CAM and an error analysis can indicate where and why the model does not perform well.
 
 ## 6.2 Model comparison and deployment recommendation
 
-Transfer learning made the biggest difference. Every MobileNetV2 run scored about 0.80 on validation, against 0.608 for the best CNN. The CNN has to learn edges and textures from only 2,851 photos, while MobileNetV2 starts with features already learned on ImageNet. Regularisation raised the CNN's test macro-F1 from 0.520 to 0.616, while tuning mattered less, with a largest gain of 0.056 on validation.
+Transfer learning contributed most to model performance. All MobileNetV2 models achieved around 0.80 (validation) and the best CNN achieved 0.608. The CNN must learn features (edges and textures) from 2,851 images whilst MobileNetV2 learnt these from ImageNet. Regularisation increased the test macro-F1 of the CNN from 0.520 to 0.616 and optimising hyperparameters contributed up to 0.056 (validation).
 
-We would deploy the final model. It has the best test macro-F1, a recall of at least 0.646 in every class, and only 2.3 million parameters. Its lead over the first MobileNetV2 run is within the chance range, so either model would work.
+We would deploy the final model as it has the best test macro-F1, a recall of ≥0.646 for all classes and only 2.3 million parameters. However, its lead over the first MobileNetV2 model is within the range expected by chance, so either could be used.
 
 ## 6.3 Interpretability findings
 
-Grad-CAM [@selvaraju2017] uses the gradients of the predicted class to show which parts of the photo the model used, as a heatmap. In [[fig:gradcam]] the final model looks at the can and the cardboard box. For the black plastic, the cloth strip and the pen, most of the heat is on the floor next to the item. The heatmaps are coarse, but this suggests the floor sometimes affects the prediction, which is the risk [[fig:background]] pointed to.
+Grad-CAM [@selvaraju2017] displays (as a ‘heat-map’) which regions of an image were used by a model to make a prediction, based on the gradients of the predicted class. In [[fig:gradcam]], the final model analysed both a can and cardboard box. For black plastic and a pen/cloth strip, most of the heat-map is on the floor adjacent to these items. Although the heat-maps are quite coarse, it appears that the floor can affect the model’s predictions, the risk highlighted in [[fig:background]].
 
 ![Grad-CAM on six test photos: each photo with its true class (top), then the prediction and heatmap of the baseline CNN (middle) and the final model (bottom). Red areas raised the predicted class's score most (notebook 9.1).](figures/fig_gradcam.jpg){#fig:gradcam width=6.3}
 
 ## 6.4 Limitations
 
-All photos come from one Australian landfill with one kind of floor, so the results may not hold in Bahrain, where the lighting, background and packaging are different. Each photo also shows one kind of waste, while real loads are mixed. Our duplicate check can miss an item photographed again from a very different angle. Finally, each setting was trained only once, so small differences in [[tab:tuning]] are not reliable. We ran the notebook a second time to check this. The same final model was chosen, with a validation macro-F1 of 0.811, but the regularised CNN fell from 0.608 to 0.548, below its run with weaker augmentation. This second run is separate: all our other results come from the submitted notebook.
+All images come from one Australian landfill and have the same floor type. Therefore, the results may not apply to Bahrain where lighting, background and packaging differ. Each image relates to one type of waste but actual waste loads contain a mixture. Our duplicate check may not detect items re-photographed from a very different viewpoint. We used a single data split and trained each configuration once, changing one setting at a time. Consequently, small differences in [[tab:tuning]] may not be reliable and there may be a more suitable combination. The same final model was selected in a second complete run (with a validation macro-F1 of 0.811) but the regularised CNN decreased from 0.608 to 0.548. All other results are from the submitted notebook.
 
 ## 6.5 Ethical, privacy and bias considerations
 
-The Paper class contains envelopes and letters. Nothing was readable in our check, but a better camera could capture names and addresses, so photos should be kept only as long as needed and never shared. The licence is non-commercial, so a commercial system would need its own photos. The errors are also uneven, as Paper is over-predicted and Miscellaneous Trash is missed most. The model should therefore only give a second opinion, with a person making the final decision. Photos with a confidence under 70% can go to staff to check, and their corrections can be kept for retraining.
+Letters and envelopes fall under the Paper category. However, nothing was legible in our check. A better camera could obtain names and addresses and so images should only be retained for as long as required and should never be shared. As the licence is non-commercial, a commercial system would require its own images. The errors are not spread evenly either: Paper was over-predicted and Miscellaneous Trash was most missed. Consequently, the model should only provide a second ‘opinion’ on waste and a person should make the final decisions. Photos with low confidence (for example <70%) can be sent to staff and their amendments can then be used to re-train the model.

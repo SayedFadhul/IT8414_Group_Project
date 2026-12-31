@@ -4,23 +4,23 @@
 
 ## 4.1 Overall workflow
 
-[[fig:workflow]] shows our workflow, which follows the sections of the notebook. The test set is used only once, at the end.
+[[fig:workflow]] illustrates our working process (as described in the notebook). The test data is used once, at the end of the process.
 
-![Project workflow. The numbers in brackets are the notebook sections.](figures/fig_workflow.png){#fig:workflow width=6.3}
+![Project workflow. The numbers in brackets are the notebook sections.](figures/fig_workflow.png){#fig:workflow width=5.7}
 
 ## 4.2 Baseline model architecture
 
-The baseline CNN in [[tab:baseline]] has four blocks. Each block is a 3 × 3 convolution with ReLU followed by 2 × 2 max pooling. The number of filters grows from 32 to 128 while the image shrinks from 224 to 12 pixels a side. Flatten turns the result into 18,432 values for a Dense layer of 64 units and a softmax output of 9 units. This Dense layer holds 1,179,712 of the 1,421,129 parameters.
+The baseline CNN ([[tab:baseline]]) comprises 4 blocks (3×3 convolution with ReLU followed by 2×2 max-pooling). Filters increase from 32 to 128 and the image is reduced from 224 to 12 pixels (per side). The output is then flattened and fed into a 64 unit ‘Dense’ layer and 9 unit softmax layer. 1,179,712 of the 1,421,129 model parameters are in this ‘Dense’ layer. It would require around 5.5 million parameters if only 3 blocks were used, therefore we use 4.
 
 Table: Baseline CNN layers (notebook 5.1) {#tab:baseline}
 
 | Layer | Output shape | Parameters |
 |---|---|---|
 | Rescaling 1/255 | 224 × 224 × 3 | 0 |
-| Block 1: Conv2D 32 filters, 3 × 3, ReLU, then MaxPooling 2 × 2 | 111 × 111 × 32 | 896 |
-| Block 2: Conv2D 64 filters | 54 × 54 × 64 | 18,496 |
-| Block 3: Conv2D 128 filters | 26 × 26 × 128 | 73,856 |
-| Block 4: Conv2D 128 filters | 12 × 12 × 128 | 147,584 |
+| Block 1: Conv2D with 32 filters, max pooling | 111 × 111 × 32 | 896 |
+| Block 2: Conv2D with 64 filters, max pooling | 54 × 54 × 64 | 18,496 |
+| Block 3: Conv2D with 128 filters, max pooling | 26 × 26 × 128 | 73,856 |
+| Block 4: Conv2D with 128 filters, max pooling | 12 × 12 × 128 | 147,584 |
 | Flatten | 18,432 | 0 |
 | Dense 64, ReLU | 64 | 1,179,712 |
 | Dense 9, softmax | 9 | 585 |
@@ -28,7 +28,7 @@ Table: Baseline CNN layers (notebook 5.1) {#tab:baseline}
 
 ## 4.3 Improved model architectures
 
-The regularised CNN is the same network with the augmentation of [[tab:preprocess]], dropout of 0.5 after Flatten, and early stopping. The transfer model in [[tab:transfer]] scales the photo to the range −1 to 1 and passes it through the MobileNetV2 base with ImageNet weights. A new head follows, made of global average pooling, dropout of 0.2 and a softmax layer of 9 units. In step 1 only the head's 11,529 parameters are trained. In step 2 the later layers of the base are also trained with a learning rate 100 times smaller, from layer 100 in our first run and from layer 70 in the final model.
+The regularised CNN is based on the above model and includes the augmentation method from [[tab:preprocess]], 0.5 dropout prior to the large Dense layer and early stopping. The ‘transfer’ model ([[tab:transfer]]) normalises a photograph (between −1 and 1) and feeds it into the pre-trained (on ImageNet) MobileNetV2 ‘base’. The new ‘head’ includes global average pooling and 0.2 dropout prior to a 9-unit softmax layer. As the head is relatively small, the dropout rate is lower. Only the 11,529 parameters of the head are trained in Step 1. In Step 2, later layers of the base (from layer 100 in our initial run and from layer 70 in the final model) are also trained.
 
 Table: MobileNetV2 transfer model before fine-tuning (notebook 6.1) {#tab:transfer}
 
@@ -44,12 +44,38 @@ Table: MobileNetV2 transfer model before fine-tuning (notebook 6.1) {#tab:transf
 
 ## 4.4 Training configuration
 
-All models use sparse categorical cross-entropy, the Adam optimiser with a learning rate of 0.001, and a batch size of 32. Fine-tuning uses a learning rate of 0.00001. The baseline trains for a fixed 15 epochs so that any overfitting shows. The other models use early stopping with a patience of 5 epochs and keep their best weights. The regularised CNN can train for up to 25 epochs, and MobileNetV2 for up to 10 with the frozen base and 5 more while fine-tuning. We trained on Google Colab with a T4 GPU and set seed 42 before building each model.
+[[tab:config]] gives details of the training settings used and why. These are our initial values and Section 4.5 describes which settings we adjusted.
+
+Table: Training configuration (notebook 5.2, 5.4 and 6.2) {#tab:config}
+
+| Setting | Value | Why |
+|---|---|---|
+| Loss | Sparse categorical cross-entropy | Nine classes with whole-number labels |
+| Optimiser | Adam | Adapts the step size of each weight |
+| Learning rate | 0.001, and 0.00001 for fine-tuning | The Keras default for Adam. Fine-tuning uses 100 times less, so the learned features are adjusted and not lost |
+| Batch size | 32 | The Keras default |
+| Epochs, baseline CNN | 15, without early stopping | A fixed number, so any overfitting is visible |
+| Epochs, regularised CNN | Up to 25 | Augmentation and dropout slow down learning |
+| Epochs, MobileNetV2 | Up to 10 with the frozen base, then up to 5 for fine-tuning | It is already pretrained, so it needs fewer |
+| Callback | Early stopping with patience 5, keeping the best weights (not for the baseline) | Stops when the validation loss no longer improves. It waits 5 epochs because this loss goes up and down |
+| Hardware | Google Colab with a T4 GPU | One epoch takes seconds, against about a minute on a CPU |
+| Seed | 42, set before building each model | Every run of a model starts from the same weights |
 
 ## 4.5 Hyperparameter tuning strategy
 
-We tuned six hyperparameters, two for each model. These were the learning rate and batch size of the baseline, the dropout rate and augmentation strength of the regularised CNN, and the class weights and fine-tune depth of MobileNetV2. Trying every combination of three values would need 3^6^ = 729 runs, so we changed one hyperparameter at a time. Five of them got one value below and one above the starting value, and class weights were simply switched on, which makes 11 runs. All runs were compared on validation macro-F1, and the best MobileNetV2 run became the final model. With 950 validation photos a score can move by 1 to 2 points by chance, √(p(1 − p)/n), so we do not treat smaller differences as real.
+Six hyperparameters (two per model, see [[tab:ranges]]) were adjusted. They were altered one at a time and so each run represents the impact of one hyperparameter. 14 runs were carried out (including 3 initial runs), however all possible combinations would require 24. The MobileNetV2 model with best validation macro-F1 was selected as our final model. For n = 950 validation photographs, accuracy (p) can vary (by chance) by around 1-2 points due to √[p(1 − p)/n]. Therefore, we do not consider smaller variations to be significant.
+
+Table: Tuned hyperparameters and the values we tried {#tab:ranges}
+
+| Model | Hyperparameter | Starting value | Also tried | Why these values |
+|---|---|---|---|---|
+| Baseline CNN | Learning rate | 0.001 | 0.01 and 0.0001 | Ten times larger and smaller |
+| Baseline CNN | Batch size | 32 | 16 and 64 | Half and double |
+| Regularised CNN | Dropout rate | 0.5 | 0.3 and 0.7 | Weaker and stronger regularisation |
+| Regularised CNN | Augmentation strength | 0.1 | 0.05 and 0.2 | Half and double |
+| MobileNetV2 | Class weights | none | balanced | Do small classes need more weight? |
+| MobileNetV2 | Fine-tune depth | from layer 100 | from layers 70 and 130 | More and fewer trained layers |
 
 ## 4.6 Evaluation metrics and justification
 
-Our main metric is macro-F1, the average of the F1 scores of the nine classes, where F1 = 2PR/(P + R). With macro-F1 a small class such as Textile Trash counts as much as Plastic, so a weak small class cannot hide behind a good accuracy. We also report precision and recall for each class, because the two errors cost different things. Low recall means recyclable material is buried, and low precision means a recycling stream gets the wrong material. Accuracy lets us compare with published work. ROC-AUC and PR-AUC show how well the predicted probabilities separate the classes, and confusion matrices show which classes are mixed up.
+Our primary evaluation measure is macro-F1, the mean F1 value across 9 classes (F1 = 2PR/(P + R) where P and R are precision and recall). A poorly performing small class cannot ‘hide’ behind a good accuracy value as Textile Trash is given the same weight as Plastic. Precision and recall are also given for each class as the costs of these two errors differ. Poor recall results in recyclable material being buried and poor precision results in inappropriate material being sent to recycling. Accuracy is included as this measure is used in published work. ROC-AUC and PR-AUC indicate how well model outputs distinguish between classes and confusion matrices indicate which classes are confused.

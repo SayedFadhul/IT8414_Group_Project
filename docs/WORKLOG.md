@@ -1,6 +1,6 @@
 # Work log
 
-Commit history: https://github.com/SayedFadhul/IT8414_Group_Project/commits/main
+The figure numbers are the notebook's. Commit history: https://github.com/SayedFadhul/IT8414_Group_Project/commits/main
 
 ## Week 8
 

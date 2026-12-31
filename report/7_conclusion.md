@@ -2,12 +2,12 @@
 
 <!-- Section 7: Ali Haji. -->
 
-We classified photos of landfill waste into nine materials without data leakage. Regularisation fixed the CNN's overfitting, and MobileNetV2 fine-tuned from layer 70 reached 0.823 accuracy and 0.824 macro-F1 on the test set. Its weak points are Miscellaneous Trash, clear plastic and items wrongly called Paper.
+Images of landfill waste were classified into nine materials. Most of the over-fitting problem of the CNN was addressed by regularisation and MobileNetV2 (fine-tuned from layer 70) achieved 0.823 and 0.824 test set accuracy and macro-F1 respectively. MobileNetV2 struggles with Miscellaneous Trash, clear plastics and items incorrectly labelled as Paper.
 
-For future work we would:
+Next, we would:
 
-1. test the model on photos taken in Bahrain before any real use
-2. collect more photos of clear plastic, glass and Miscellaneous Trash
-3. crop the item or change the background in training, so the floor cannot be used
-4. repeat each tuning run with several seeds and report the average
-5. try EfficientNet, which scored higher on RealWaste for [@+younis2024].
+1. evaluate the model using images from Bahrain (prior to use)
+2. collect further images of clear plastics, glass and Miscellaneous Trash
+3. crop items and/or change their background when training the model (so that the floor cannot be used)
+4. repeat each tuning run (with multiple ‘seeds’) and provide an average result
+5. further train MobileNetV2 (as its validation loss was still decreasing) and attempt EfficientNet, the best model of [@+younis2024].

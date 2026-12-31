@@ -2,14 +2,15 @@
 
 IT8414 Deep Learning for Data Analytics, Group 3
 
-- Sayed Fadhul Hashem (202301830)
 - Ali Haji (202201868)
 - Mohamed Alradhi (202203673)
+- Sayed Fadhul Hashem (202301830)
 
 Tutor: Dr. Shomona Jacob
 
-We sort photos of landfill waste into nine materials using the RealWaste dataset. We compare a CNN trained from scratch, the same CNN with regularisation, and MobileNetV2 transfer learning. The final model, MobileNetV2 fine-tuned from layer 70, reaches 0.823 accuracy and 0.824 macro-F1 on the test set.
+GitHub: https://github.com/SayedFadhul/IT8414_Group_Project
 
+We sort photos of landfill waste into nine materials using the RealWaste dataset. We compare a CNN trained from scratch, the same CNN with regularisation, and MobileNetV2 transfer learning. The final model, MobileNetV2 fine-tuned from layer 70, reaches 0.823 accuracy and 0.824 macro-F1 on the test set.
 
 ## Files
 
@@ -20,10 +21,9 @@ We sort photos of landfill waste into nine materials using the RealWaste dataset
 | IT8414_G3_Notebook.pdf | The same notebook as a PDF |
 | IT8414_G3_Slides.pptx | The presentation slides |
 | IT8414_G3_WorkLog.pdf | Our weekly work log |
-| DATA.md | The dataset link, licence and preparation steps |
+| DATA.md | The dataset link, licence and preparation script |
 
 On GitHub the notebook is in `notebooks/`, the report in `report/`, the slides in `slides/`, and DATA.md and the work log in `docs/`. The dataset and the trained models are not included: the notebook downloads the data and trains the models itself.
-
 
 ## Environment
 
@@ -41,7 +41,6 @@ Our results come from Google Colab with a T4 GPU:
 
 scikit-learn must be 1.9.1, because another version can give a different split. Section 1.0 of the notebook prints the versions.
 
-
 ## How to run it
 
 On Google Colab:
@@ -52,12 +51,11 @@ On Google Colab:
 
 The first cell installs scikit-learn 1.9.1 and section 2.0 downloads the dataset. A full run takes about 35 minutes and saves the models to `models/`.
 
-On a PC, install Python 3.12, then run:
+On a PC, we tested the notebook with Python 3.12 and TensorFlow 2.21.0 on the CPU. Install the libraries with:
 
     pip install tensorflow==2.21.0 numpy pandas matplotlib pillow scikit-learn==1.9.1 ipykernel
 
-Then open the notebook in VS Code or Jupyter and choose Run All. On a CPU, each training epoch takes about a minute.
-
+Then open the notebook in VS Code or Jupyter and choose Run All. Each training epoch takes about a minute on a CPU.
 
 ## Expected results
 
@@ -70,9 +68,8 @@ Section 4.0 prints the test-set fingerprint `e9c3df307b09`. Section 8.0 gives th
 | MobileNetV2 fine-tuned from layer 100 | 0.820 | 0.823 |
 | MobileNetV2 fine-tuned from layer 70 (final) | 0.823 | 0.824 |
 
-GPU training is not exactly the same every time, so a new run gives different scores. In our second run the two MobileNetV2 models moved by less than 0.01, and the two CNNs by up to 0.06.
+GPU training is not exactly the same every time, so a new run gives slightly different scores. In our second run, the test macro-F1 of the two MobileNetV2 models moved by less than 0.01, and that of the two CNNs by up to 0.06.
 
+## Demo: try a new photo
 
-## Trying a new photo
-
-Section 9.3 loads the final model and classifies one photo, with a Grad-CAM heatmap. Change the `PHOTO` line to the path of any photo and run the cell.
+Run the notebook first. Then, in section 9.3, change the `PHOTO` line to the path of any photo and run that cell. It shows the predicted class, the confidence and a Grad-CAM heatmap.

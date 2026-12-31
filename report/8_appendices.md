@@ -8,19 +8,19 @@ Group number: 3. Project title: Landfill Waste Sorting with Deep Learning.
 
 Table: Contribution statement {#tab:contrib num=A1}
 
-| Member name | Sayed Fadhul Hashem | Ali Haji | Mohamed Alradhi |
+| Member name | Ali Haji | Mohamed Alradhi | Sayed Fadhul Hashem |
 |---|---|---|---|
-| **ID** | 202301830 | 202201868 | 202203673 |
-| **Main responsibilities** | Split and leakage checks, training function, MobileNetV2 fine-tuning, tuning table, final model, test-set evaluation, report assembly | Setup, data download and checks, baseline CNN, MobileNetV2 base, learning-rate and batch-size tuning, error analysis, conclusion | EDA and near-duplicate search, learning curves, regularised CNN, MobileNetV2 head, dropout and augmentation tuning, Grad-CAM, prediction on any photo |
-| **Report sections written** | Abstract, 1, 2.2 (shared), 3, 4.1, 4.6, 5.3, 5.4 | 2.1, 2.2 (shared), 2.4, 4.3, 5.5, 6.1, 6.2, 6.5, 7 | 2.2 (shared), 2.3, 4.2, 4.4, 4.5, 5.1, 5.2, 6.3, 6.4 |
-| **Notebook cells written** | 1.0 install, 4.0, 5.2, 5.4 step 4, 6.2, 6.3, 7.0, 7.3, 7.4, model saving, 8.0 | 1.0 setup, 2.0, 3.0 Figure 4, 5.1, 6.1 steps 1 and 2, 7.1, 9.2, 10.0 | 3.0 Figures 1, 2, 3 and 5 and the near-duplicate search, 5.3, 5.4 steps 1 to 3, 6.1 step 3, 7.2, 9.1, 9.3 |
-| **Presentation portion** | Slides 9 to 12 | Slides 1 to 4 | Slides 5 to 8 |
-| **Agreed share (%)** | 34 | 33 | 33 |
-| **Signature** | Sayed | Ali | Mohamed |
+| **ID** | 202201868 | 202203673 | 202301830 |
+| **Main responsibilities** | Setup, data download and checks, baseline CNN, MobileNetV2 base, learning-rate and batch-size tuning, error analysis, conclusion | EDA and near-duplicate search, learning curves, regularised CNN, MobileNetV2 head, dropout and augmentation tuning, Grad-CAM, prediction on any photo | Split and leakage checks, training function, MobileNetV2 fine-tuning, tuning table, final model, test-set evaluation, report assembly |
+| **Report sections written** | 2.1, 2.2 (shared), 2.4, 4.3, 5.5, 6.1, 6.2, 6.5, 7 | 2.2 (shared), 2.3, 4.2, 4.4, 4.5, 5.1, 5.2, 6.3, 6.4 | Abstract, 1, 2.2 (shared), 3, 4.1, 4.6, 5.3, 5.4 |
+| **Notebook cells written** | 1.0 setup, 2.0, 3.0 Figure 4, 5.1, 6.1 steps 1 and 2, 7.1, 9.2, 10.0 | 3.0 Figures 1, 2, 3 and 5 and the near-duplicate search, 5.3, 5.4 steps 1 to 3, 6.1 step 3, 7.2, 9.1, 9.3 | 1.0 install, 4.0, 5.2, 5.4 step 4, 6.2, 6.3, 7.0, 7.3, 7.4, model saving, 8.0 |
+| **Presentation portion** | Slides 1 to 4 | Slides 5 to 8 | Slides 9 to 12 |
+| **Agreed share (%)** | 33 | 33 | 34 |
+| **Signature** | Ali | Mohamed | Sayed |
 
 ## Appendix B: Work log
 
-Weekly log book entries. The full commit history is at https://github.com/SayedFadhul/IT8414_Group_Project/commits/main.
+Weekly log book entries. The figure numbers in the log are the notebook's. The full commit history is at https://github.com/SayedFadhul/IT8414_Group_Project/commits/main.
 
 Table: Weekly work log {#tab:worklog num=B1}
 
